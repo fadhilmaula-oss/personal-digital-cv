@@ -1,0 +1,19 @@
+# macOS & Windows OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies
+node_modules/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & local deploy artifacts
+.env
+.env.*
+.vercel/
+*.log

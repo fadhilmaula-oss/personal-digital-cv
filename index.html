@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Fadhil Maula — Teknik Telekomunikasi &amp; NOC</title>
+  <meta name="description" content="Portofolio dan CV digital Muhammad Fadhil Maula, mahasiswa Sarjana Terapan Teknik Telekomunikasi Politeknik Negeri Semarang dengan pengalaman magang NOC proyek MSS BAKTI.">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Muhammad Fadhil Maula — Teknik Telekomunikasi &amp; NOC">
+  <meta property="og:description" content="Mahasiswa Teknik Telekomunikasi Polines dengan pengalaman magang Network Operations Center (NOC) pada proyek MSS BAKTI.">
+  <meta property="og:image" content="assets/og-cover.png">
+  <!-- TODO: isi meta og:url setelah website dideploy ke Vercel -->
+  <!-- <meta property="og:url" content="https://username.vercel.app/"> -->
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Newsreader & Public Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {
+        // Abaikan jika localStorage tidak tersedia
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Beranda Muhammad Fadhil Maula">M. Fadhil Maula</a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li><a href="#pengalaman" class="nav-link">Pengalaman</a></li>
+          <li><a href="#proyek" class="nav-link">Proyek</a></li>
+          <li><a href="#keahlian" class="nav-link">Keahlian</a></li>
+          <li><a href="#sertifikat" class="nav-link">Sertifikat</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Ganti ke mode gelap"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" id="theme-label">Gelap</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Buka menu navigasi"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#tentang" class="mobile-nav-link">Tentang</a></li>
+        <li><a href="#pengalaman" class="mobile-nav-link">Pengalaman</a></li>
+        <li><a href="#proyek" class="mobile-nav-link">Proyek</a></li>
+        <li><a href="#keahlian" class="mobile-nav-link">Keahlian</a></li>
+        <li><a href="#sertifikat" class="mobile-nav-link">Sertifikat</a></li>
+        <li><a href="#kontak" class="mobile-nav-link">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="konten-utama">
+    <!-- HERO -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">Muhammad Fadhil Maula</h1>
+          <p class="hero-lead">
+            Mahasiswa Teknik Telekomunikasi Politeknik Negeri Semarang dengan pengalaman magang Network Operations Center (NOC) pada proyek MSS BAKTI.
+          </p>
+          <p class="hero-meta">Semarang, Indonesia</p>
+
+          <div class="hero-actions">
+            <!-- TODO: ganti assets/cv.pdf dengan file CV PDF asli Anda -->
+            <a href="assets/cv.pdf" download="CV-Muhammad-Fadhil-Maula.pdf" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh CV (PDF)</span>
+            </a>
+
+            <button type="button" class="btn btn-secondary copy-email-btn" data-email="mfadhilmaulaa@gmail.com">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-email-text">Salin email</span>
+            </button>
+          </div>
+          <p class="copy-feedback" role="status" aria-live="polite" id="hero-copy-feedback"></p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="signal-arc-svg" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="28" y1="232" x2="332" y2="232" class="arc-axis"/>
+            <line x1="88" y1="28" x2="88" y2="248" class="arc-axis"/>
+            <circle cx="88" cy="232" r="5" class="arc-node"/>
+            <path d="M88 182 A50 50 0 0 1 138 232" class="arc-ring" data-ring="0"/>
+            <path d="M88 132 A100 100 0 0 1 188 232" class="arc-ring" data-ring="1"/>
+            <path d="M88 82 A150 150 0 0 1 238 232" class="arc-ring" data-ring="2"/>
+            <path d="M88 32 A200 200 0 0 1 288 232" class="arc-ring arc-ring-outer"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG & PENDIDIKAN -->
+    <section id="tentang" class="section section-divider" aria-labelledby="tentang-title">
+      <div class="container about-grid">
+        <div class="about-photo-wrap">
+          <!-- TODO: ganti assets/foto.webp dengan foto profil asli Anda (format WebP dianjurkan) -->
+          <img
+            src="assets/foto.webp"
+            alt="Foto profil Muhammad Fadhil Maula"
+            width="320"
+            height="384"
+            class="about-photo"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="about-content">
+          <h2 id="tentang-title" class="section-title">Tentang Saya</h2>
+          <p class="body-prose">
+            Mahasiswa Teknik Telekomunikasi semester 7 di Politeknik Negeri Semarang dengan pengalaman magang di Network Operations Center (NOC). Memahami infrastruktur jaringan, troubleshooting perangkat jaringan, serta analisis kualitas dan performa jaringan telekomunikasi.
+          </p>
+          <p class="body-prose">
+            Memiliki kemampuan analitis dan komunikasi yang terlatih dalam koordinasi lintas tim, serta berfokus membangun karier di bidang jaringan dan operasional telekomunikasi.
+          </p>
+          <!-- TODO: tambahkan 1–2 kalimat mengenai minat atau karakter pribadi Anda -->
+
+          <div class="education-block">
+            <h3 class="subsection-title">Pendidikan</h3>
+            <ul class="edu-list">
+              <li class="edu-item">
+                <div class="edu-period">2023 – sekarang</div>
+                <div class="edu-detail">
+                  <strong>Politeknik Negeri Semarang</strong>
+                  <span>Sarjana Terapan (S.Tr.) Teknik Telekomunikasi, Jurusan Teknik Elektro</span>
+                </div>
+              </li>
+              <!-- TODO: tambahkan riwayat pendidikan SMA/SMK di sini jika ingin ditampilkan -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section id="pengalaman" class="section section-divider" aria-labelledby="pengalaman-title">
+      <div class="container">
+        <h2 id="pengalaman-title" class="section-title">Pengalaman</h2>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-period">18 Februari 2026 – 7 Agustus 2026</div>
+            <div class="timeline-body">
+              <h3 class="timeline-role">Network Operations Center (NOC) Intern, Proyek MSS BAKTI</h3>
+              <p class="timeline-org">PT Bintang Komunikasi Utama (BKU)</p>
+              <ul class="timeline-points">
+                <li>Memantau dan menganalisis kinerja site telekomunikasi (indikator BTS, VSAT, dan panel surya) di wilayah 3T untuk mencapai target SLA di atas 97%.</li>
+                <li>Menganalisis dan menyelesaikan masalah secara remote pada perangkat jaringan (routing, VLAN, modem) dan infrastruktur BTS menggunakan website monitoring internal dan PRTG.</li>
+                <li>Berkoordinasi langsung dengan Local Coordinator (LC) dan teknisi lapangan untuk mengoptimalkan kinerja site dan menyelesaikan gangguan jaringan fisik.</li>
+              </ul>
+            </div>
+          </li>
+          <!-- TODO: tambahkan pengalaman organisasi atau kepanitiaan Anda di sini jika ada -->
+        </ol>
+
+        <!-- INTERAKSI KHAS NOC: Alur Penanganan Gangguan Site 3T -->
+        <aside class="noc-inspector" aria-labelledby="noc-inspector-title">
+          <div class="noc-inspector-head">
+            <div>
+              <h3 id="noc-inspector-title" class="noc-inspector-title">Alur Pemantauan Site Wilayah 3T (Proyek MSS BAKTI)</h3>
+              <p class="noc-inspector-desc">Ringkasan lapis kerja harian selama magang di NOC. Pilih tahapan untuk melihat fokus pemeriksaan.</p>
+            </div>
+            <span class="noc-sla-note">Target SLA: di atas 97%</span>
+          </div>
+
+          <div class="noc-tabs" role="tablist" aria-label="Tahapan pemantauan NOC">
+            <button type="button" class="noc-tab is-active" role="tab" aria-selected="true" aria-controls="noc-panel-0" id="noc-tab-0" data-noc-step="0">
+              1. Pemantauan Indikator Site
+            </button>
+            <button type="button" class="noc-tab" role="tab" aria-selected="false" aria-controls="noc-panel-1" id="noc-tab-1" data-noc-step="1">
+              2. Analisis &amp; Penanganan Remote
+            </button>
+            <button type="button" class="noc-tab" role="tab" aria-selected="false" aria-controls="noc-panel-2" id="noc-tab-2" data-noc-step="2">
+              3. Koordinasi Lapangan
+            </button>
+          </div>
+
+          <div class="noc-panels">
+            <div class="noc-panel is-active" role="tabpanel" id="noc-panel-0" aria-labelledby="noc-tab-0">
+              <dl class="noc-facts">
+                <div>
+                  <dt>Komponen yang dipantau</dt>
+                  <dd>Indikator BTS, tautan VSAT, dan status suplai daya panel surya di site wilayah 3T.</dd>
+                </div>
+                <div>
+                  <dt>Perangkat lunak</dt>
+                  <dd>Website monitoring internal proyek MSS BAKTI dan PRTG Network Monitor.</dd>
+                </div>
+                <div>
+                  <dt>Tujuan operasional</dt>
+                  <dd>Mendeteksi penurunan performa atau alarm sejak dini agar ketersediaan layanan tetap di atas 97%.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="noc-panel" role="tabpanel" id="noc-panel-1" aria-labelledby="noc-tab-1" hidden>
+              <dl class="noc-facts">
+                <div>
+                  <dt>Lingkup pengecekan</dt>
+                  <dd>Konfigurasi routing, segmentasi VLAN, modem satelit, dan parameter infrastruktur BTS.</dd>
+                </div>
+                <div>
+                  <dt>Metode kerja</dt>
+                  <dd>Troubleshooting secara remote untuk memilah gangguan logis/konfigurasi sebelum penugasan lapangan.</dd>
+                </div>
+                <div>
+                  <dt>Tujuan operasional</dt>
+                  <dd>Memulihkan konektivitas site secepat mungkin tanpa menunggu kunjungan fisik bila masalah dapat ditangani jarak jauh.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="noc-panel" role="tabpanel" id="noc-panel-2" aria-labelledby="noc-tab-2" hidden>
+              <dl class="noc-facts">
+                <div>
+                  <dt>Pihak yang terlibat</dt>
+                  <dd>Local Coordinator (LC) wilayah dan teknisi lapangan di lokasi site.</dd>
+                </div>
+                <div>
+                  <dt>Lingkup koordinasi</dt>
+                  <dd>Menyampaikan hasil diagnosis awal dari NOC dan memverifikasi pemulihan setelah perbaikan gangguan fisik.</dd>
+                </div>
+                <div>
+                  <dt>Tujuan operasional</dt>
+                  <dd>Mengoptimalkan kinerja site wilayah 3T serta memastikan gangguan perangkat keras atau kelistrikan tuntas.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="proyek" class="section section-divider" aria-labelledby="proyek-title">
+      <div class="container">
+        <h2 id="proyek-title" class="section-title">Proyek Pilihan</h2>
+        <p class="section-intro">Studi kasus perkuliahan dan eksperimen teknis. Pilih tiap proyek untuk melihat rincian pengerjaan.</p>
+
+        <div class="project-list">
+          <article class="project-item">
+            <div class="project-header">
+              <div class="project-year">2024–2025</div>
+              <div class="project-main">
+                <h3 class="project-title">Perancangan Jaringan Seluler 4G LTE</h3>
+                <p class="project-summary">Merancang jaringan akses 4G LTE serta menentukan penempatan lokasi BTS yang optimal di kawasan sekitar kampus.</p>
+                <p class="project-tech">Teknologi: Atoll</p>
+              </div>
+              <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-detail-1">
+                <span>Lihat rincian</span>
+              </button>
+            </div>
+
+            <div class="project-detail" id="project-detail-1" hidden>
+              <dl class="case-study">
+                <div>
+                  <dt>Permasalahan</dt>
+                  <dd>Menentukan perencanaan cakupan seluler 4G LTE dan titik lokasi BTS yang efektif untuk area sekitar kampus.</dd>
+                </div>
+                <div>
+                  <dt>Yang dikerjakan</dt>
+                  <dd>Melakukan simulasi perancangan jaringan 4G LTE dan mengevaluasi penempatan lokasi BTS menggunakan perangkat lunak Atoll.</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>
+                    Rancangan penempatan BTS dan peta simulasi cakupan 4G LTE di area sekitar kampus.
+                    <!-- TODO: tambahkan angka hasil simulasi (misal RSRP/SINR atau jumlah site) jika ada -->
+                  </dd>
+                </div>
+              </dl>
+              <!-- TODO: simpan foto/screenshot simulasi Atoll di assets/projects/lte-atoll.webp lalu tampilkan di sini -->
+            </div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-header">
+              <div class="project-year">2024–2025</div>
+              <div class="project-main">
+                <h3 class="project-title">Monitoring dan Penyiraman Otomatis Tanaman Kangkung Berbasis IoT</h3>
+                <p class="project-summary">Membangun sistem pemantauan dan penyiraman tanaman kangkung secara otomatis berbasis protokol pesan ringan.</p>
+                <p class="project-tech">Teknologi: ESP32, Node-RED, MQTT</p>
+              </div>
+              <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-detail-2">
+                <span>Lihat rincian</span>
+              </button>
+            </div>
+
+            <div class="project-detail" id="project-detail-2" hidden>
+              <dl class="case-study">
+                <div>
+                  <dt>Permasalahan</dt>
+                  <dd>Kebutuhan pemantauan kondisi budidaya tanaman kangkung dan pengaktifan penyiraman secara otomatis tanpa pengawasan manual terus-menerus.</dd>
+                </div>
+                <div>
+                  <dt>Yang dikerjakan</dt>
+                  <dd>Mengintegrasikan mikrokontroler ESP32 untuk membaca data dan mengontrol penyiraman melalui broker MQTT menuju antarmuka alur Node-RED.</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>
+                    Purwarupa sistem monitoring dan otomasi penyiraman berbasis IoT yang terhubung melalui MQTT dan Node-RED.
+                    <!-- TODO: tambahkan detail hasil pengujian atau dokumentasi foto di assets/projects/ -->
+                  </dd>
+                </div>
+              </dl>
+              <!-- TODO: simpan foto/screenshot dashboard Node-RED di assets/projects/iot-kangkung.webp lalu tampilkan di sini -->
+            </div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-header">
+              <div class="project-year">2024–2025</div>
+              <div class="project-main">
+                <h3 class="project-title">Desain Infrastruktur Jaringan Kampus</h3>
+                <p class="project-summary">Merancang topologi dan arsitektur jaringan lokal untuk lingkungan Gedung Magister dan Sekolah C.</p>
+                <p class="project-tech">Teknologi: Cisco Packet Tracer</p>
+              </div>
+              <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-detail-3">
+                <span>Lihat rincian</span>
+              </button>
+            </div>
+
+            <div class="project-detail" id="project-detail-3" hidden>
+              <dl class="case-study">
+                <div>
+                  <dt>Permasalahan</dt>
+                  <dd>Menyusun desain infrastruktur jaringan yang terstruktur untuk mendukung konektivitas pada Gedung Magister dan Sekolah C.</dd>
+                </div>
+                <div>
+                  <dt>Yang dikerjakan</dt>
+                  <dd>Merancang topologi, pengalamatan, dan konfigurasi simulasi perangkat jaringan menggunakan Cisco Packet Tracer.</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>
+                    Model desain dan simulasi jaringan kampus siap uji untuk Gedung Magister dan Sekolah C.
+                    <!-- TODO: tambahkan detail skema VLAN/routing atau screenshot topologi di assets/projects/ -->
+                  </dd>
+                </div>
+              </dl>
+              <!-- TODO: simpan screenshot topologi Packet Tracer di assets/projects/jaringan-kampus.webp lalu tampilkan di sini -->
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian" class="section section-divider" aria-labelledby="keahlian-title">
+      <div class="container">
+        <h2 id="keahlian-title" class="section-title">Keahlian</h2>
+        <p class="section-intro">Dikelompokkan menurut bidang kerja dan konteks penerapannya.</p>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-category">Infrastruktur Fiber Optik</h3>
+            <p class="skill-desc">Splicing kabel serat optik, instalasi kabel, dan pemahaman arsitektur jaringan akses FTTH.</p>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Sistem Jaringan</h3>
+            <p class="skill-desc">Routing dan switching Cisco, konfigurasi perangkat Mikrotik, serta konfigurasi access point.</p>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Network Monitoring &amp; Troubleshooting</h3>
+            <p class="skill-desc">Pemantauan indikator BTS dan VSAT, analisis gangguan jaringan, penanganan alarm operasional, dan penggunaan PRTG.</p>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Perangkat Lunak &amp; Tools</h3>
+            <p class="skill-desc">Atoll untuk perencanaan seluler, Cisco Packet Tracer untuk simulasi jaringan, serta Node-RED dan ESP32/MQTT untuk proyek IoT.</p>
+          </div>
+
+          <div class="skill-group skill-group-wide">
+            <h3 class="skill-category">Kemampuan Non-Teknis</h3>
+            <p class="skill-desc">Komunikasi dalam bahasa Indonesia dan bahasa Inggris, kerja sama lintas tim (NOC dan teknisi lapangan), disiplin, serta bertanggung jawab.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERTIFIKAT -->
+    <section id="sertifikat" class="section section-divider" aria-labelledby="sertifikat-title">
+      <div class="container">
+        <h2 id="sertifikat-title" class="section-title">Sertifikasi</h2>
+
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div class="cert-info">
+              <h3 class="cert-name">CCNA: Enterprise Networking, Security, and Automation</h3>
+              <p class="cert-issuer">Cisco Networking Academy</p>
+            </div>
+            <div class="cert-meta">
+              <span class="cert-year">2026</span>
+              <!-- TODO: tambahkan tautan verifikasi Credly atau gambar sertifikat Anda -->
+            </div>
+          </li>
+
+          <li class="cert-item">
+            <div class="cert-info">
+              <h3 class="cert-name">CCNA: Switching, Routing, and Wireless Essentials</h3>
+              <p class="cert-issuer">Cisco Networking Academy</p>
+            </div>
+            <div class="cert-meta">
+              <span class="cert-year">2025</span>
+              <!-- TODO: tambahkan tautan verifikasi Credly atau gambar sertifikat Anda -->
+            </div>
+          </li>
+
+          <li class="cert-item">
+            <div class="cert-info">
+              <h3 class="cert-name">Linux Unhatched</h3>
+              <p class="cert-issuer">Cisco Networking Academy</p>
+            </div>
+            <div class="cert-meta">
+              <span class="cert-year">2024</span>
+              <!-- TODO: tambahkan tautan verifikasi atau gambar sertifikat Anda -->
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="section section-divider" aria-labelledby="kontak-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h2 id="kontak-title" class="section-title">Kontak</h2>
+            <p class="body-prose">
+              Terbuka untuk diskusi seputar operasional jaringan, proyek telekomunikasi, maupun peluang kerja sama teknis.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <div class="contact-email-row">
+              <a href="mailto:mfadhilmaulaa@gmail.com" class="contact-link">mfadhilmaulaa@gmail.com</a>
+              <button type="button" class="btn btn-secondary copy-email-btn" data-email="mfadhilmaulaa@gmail.com">
+                <span class="copy-email-text">Salin email</span>
+              </button>
+            </div>
+            <p class="copy-feedback" role="status" aria-live="polite" id="contact-copy-feedback"></p>
+
+            <ul class="social-links">
+              <!-- TODO: isi tautan profil LinkedIn Anda -->
+              <li><span class="link-placeholder">LinkedIn: belum ditautkan</span></li>
+              <!-- TODO: isi tautan profil GitHub Anda -->
+              <li><span class="link-placeholder">GitHub: belum ditautkan</span></li>
+              <li>
+                <a href="assets/cv.pdf" download="CV-Muhammad-Fadhil-Maula.pdf" class="contact-link">
+                  Unduh CV (PDF)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Muhammad Fadhil Maula, Semarang, Indonesia</p>
+      <a href="#top" class="footer-top-link">Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
