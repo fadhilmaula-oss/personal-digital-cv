@@ -48,10 +48,12 @@ Lalu buka `http://localhost:8080` di browser.
 
 **Atau menggunakan ekstensi Live Server** di VS Code / editor sejenis dengan membuka `index.html`.
 
-## Live Demo
+## Live Demo & Tautan
 
 - Live Demo (Vercel): `https://TODO-isi-url-vercel-anda.vercel.app` *(placeholder — perbarui setelah deploy)*
-- Repositori GitHub: `https://github.com/TODO-username/TODO-repo` *(placeholder — perbarui setelah push)*
+- Repositori GitHub: [github.com/fadhilmaula-oss/personal-digital-cv](https://github.com/fadhilmaula-oss/personal-digital-cv)
+- Profil GitHub: [github.com/fadhilmaula-oss](https://github.com/fadhilmaula-oss)
+- Profil LinkedIn: `<!-- TODO: tambahkan tautan profil LinkedIn Anda -->`
 
 ## Daftar Bagian yang Perlu Dilengkapi (`TODO`)
 
@@ -59,7 +61,7 @@ Cari komentar `<!-- TODO` di dalam `index.html` untuk melengkapi data pribadi An
 
 1. Ganti `assets/foto.webp` dengan foto profil asli Anda (format `.webp` disarankan).
 2. Ganti `assets/cv.pdf` dengan file CV PDF asli Anda.
-3. Tambahkan tautan profil **LinkedIn** dan **GitHub** pada bagian Kontak.
+3. Tambahkan URL profil **LinkedIn** lengkap pada bagian Kontak di `index.html` dan `README.md` (tautan GitHub `https://github.com/fadhilmaula-oss` sudah terpasang).
 4. Tambahkan gambar/screenshot proyek di `assets/projects/` serta angka hasil terukur bila ada.
 5. Lengkapi 1–2 kalimat minat pribadi, riwayat SMA/SMK (opsional), pengalaman organisasi/kepanitiaan (opsional), dan tautan verifikasi sertifikat Credly (opsional).
 6. Pastikan tidak ada data sensitif (nomor HP pribadi, alamat rumah lengkap, NIK, atau tanggal lahir lengkap) sebelum repositori dibuat publik.

@@ -40,7 +40,24 @@
 <body id="top">
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
-  <header class="site-header">
+  <!-- Latar halus gradasi + gelombang sinyal radio (berjalan pelan di belakang elemen kaca) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <svg class="ambient-waves-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="wave-cluster wave-cluster-top">
+        <path d="M1080 -40 A360 360 0 0 0 1440 320" class="ambient-wave-arc"/>
+        <path d="M960 -40 A480 480 0 0 0 1440 440" class="ambient-wave-arc"/>
+        <path d="M840 -40 A600 600 0 0 0 1440 560" class="ambient-wave-arc"/>
+        <path d="M720 -40 A720 720 0 0 0 1440 680" class="ambient-wave-arc"/>
+      </g>
+      <g class="wave-cluster wave-cluster-bottom">
+        <path d="M0 540 A360 360 0 0 1 360 900" class="ambient-wave-arc"/>
+        <path d="M0 420 A480 480 0 0 1 480 900" class="ambient-wave-arc"/>
+        <path d="M0 300 A600 600 0 0 1 600 900" class="ambient-wave-arc"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Beranda Muhammad Fadhil Maula">Personal Digital CV</a>
 
@@ -503,13 +520,33 @@
             <p class="copy-feedback" role="status" aria-live="polite" id="contact-copy-feedback"></p>
 
             <ul class="social-links">
-              <!-- TODO: isi tautan profil LinkedIn Anda -->
-              <li><span class="link-placeholder">LinkedIn: belum ditautkan</span></li>
-              <!-- TODO: isi tautan profil GitHub Anda -->
-              <li><span class="link-placeholder">GitHub: belum ditautkan</span></li>
+              <!-- TODO: ganti href dengan URL profil LinkedIn Anda yang lengkap -->
               <li>
-                <a href="assets/cv.pdf" download="CV-Muhammad-Fadhil-Maula.pdf" class="contact-link">
-                  Unduh CV (PDF)
+                <a href="www.linkedin.com/in/muhammad-fadhil-maula" target="_blank" rel="noopener" class="social-link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/fadhilmaula-oss" target="_blank" rel="noopener" class="social-link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (fadhilmaula-oss)</span>
+                </a>
+              </li>
+              <li>
+                <a href="assets/cv.pdf" download="CV-Muhammad-Fadhil-Maula.pdf" class="social-link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Unduh CV (PDF)</span>
                 </a>
               </li>
             </ul>

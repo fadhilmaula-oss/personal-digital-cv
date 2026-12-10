@@ -40,11 +40,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Menu Navigasi Seluler
+     2. Menu Navigasi Seluler & Efek Kaca Navbar saat Scroll
      ------------------------------------------------------------------------ */
+  var siteHeader = document.getElementById('site-header');
   var menuToggle = document.getElementById('menu-toggle');
   var mobileNav = document.getElementById('mobile-nav');
   var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function updateHeaderScrollState() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+
+  updateHeaderScrollState();
+  window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
 
   function setMobileMenuOpen(isOpen) {
     if (!menuToggle || !mobileNav) return;
@@ -54,6 +63,9 @@
       isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'
     );
     mobileNav.hidden = !isOpen;
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-menu-open', isOpen);
+    }
   }
 
   if (menuToggle && mobileNav) {
