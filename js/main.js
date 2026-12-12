@@ -277,4 +277,28 @@
       });
     });
   }
+        if (nextIndex !== null) {
+          event.preventDefault();
+          nocTabs[nextIndex].focus();
+          activateNocTab(nocTabs[nextIndex]);
+        }
+      });
+    });
+  }
+
+  /* 7. Smooth scroll (Lenis) + animasi (GSAP) */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion && window.Lenis && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    var lenis = new Lenis({ anchors: true });
+
+    // Sinkronkan Lenis dengan GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (time) {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
 })();
