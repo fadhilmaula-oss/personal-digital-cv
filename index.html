@@ -26,7 +26,7 @@
     (function () {
       try {
         var saved = localStorage.getItem('cv-theme');
-        if (saved === 'dark' || saved === 'light') {
+        if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
         }
       } catch (e) {
