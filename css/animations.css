@@ -1,0 +1,122 @@
+/* ==========================================================================
+   animations.css — smooth scroll, judul per kata, animasi masuk kartu, hover
+   Dimuat SETELAH css/style.css
+   ========================================================================== */
+
+/* --- Lenis: aturan dasar (menggantikan lenis.css) ------------------------ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important; /* cegah bentrok dengan scroll-behavior: smooth di style.css */
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* --- Keadaan awal (disembunyikan sampai JS siap, mencegah kedipan) ------- */
+.anim-pending .hero-title,
+.anim-pending .section-title {
+  visibility: hidden;
+}
+.anim-pending .hero-lead,
+.anim-pending .hero-meta,
+.anim-pending .hero-actions,
+.anim-pending .project-item,
+.anim-pending .timeline-item,
+.anim-pending .skill-group,
+.anim-pending .cert-item,
+.anim-pending .edu-item,
+.anim-pending .noc-inspector,
+.anim-pending .contact-panel {
+  opacity: 0;
+}
+
+/* --- Judul per kata ------------------------------------------------------ */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* ruang untuk huruf turun (g, y, p) agar tidak terpotong oleh mask */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* --- Hover (hanya perangkat dengan mouse, dan jika gerak tidak dikurangi) - */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Kartu proyek */
+  .project-item {
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out),
+      border-color 0.3s ease;
+  }
+  .project-item:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: var(--glass-highlight), 0 18px 40px rgba(15, 29, 46, 0.12);
+  }
+  html[data-theme="dark"] .project-item:hover {
+    box-shadow: var(--glass-highlight), 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+  .project-title {
+    transition: color 0.25s ease;
+  }
+  .project-item:hover .project-title {
+    color: var(--accent);
+  }
+
+  /* Sertifikat */
+  .cert-item {
+    transition: transform 0.35s var(--ease-out), border-color 0.3s ease;
+  }
+  .cert-item:hover {
+    transform: translateX(6px);
+    border-bottom-color: var(--accent);
+  }
+  .cert-name {
+    transition: color 0.25s ease;
+  }
+  .cert-item:hover .cert-name {
+    color: var(--accent);
+  }
+
+  /* Keahlian */
+  .skill-group {
+    transition: border-color 0.3s ease;
+  }
+  .skill-group:hover {
+    border-top-color: var(--accent);
+  }
+  .skill-category {
+    transition: color 0.25s ease;
+  }
+  .skill-group:hover .skill-category {
+    color: var(--accent);
+  }
+
+  /* Tombol */
+  .btn {
+    transition:
+      transform 0.25s var(--ease-out),
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
