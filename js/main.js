@@ -277,4 +277,38 @@
       });
     });
   }
+
+  /* ------------------------------------------------------------------------
+     7. Pratinjau Sertifikat (lightbox)
+     ------------------------------------------------------------------------ */
+  var certDialog = document.getElementById('cert-dialog');
+
+  if (certDialog && typeof certDialog.showModal === 'function') {
+    var certImg = certDialog.querySelector('img');
+    var certCaption = certDialog.querySelector('.cert-dialog-caption');
+    var certClose = certDialog.querySelector('.cert-dialog-close');
+
+    document.querySelectorAll('[data-cert-full]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        certImg.src = btn.getAttribute('data-cert-full');
+        certImg.alt = 'Sertifikat ' + btn.getAttribute('data-cert-title');
+        certCaption.textContent = btn.getAttribute('data-cert-title');
+        root.classList.add('cert-open');
+        certDialog.showModal();
+      });
+    });
+
+    certClose.addEventListener('click', function () {
+      certDialog.close();
+    });
+
+    // Klik area gelap di luar gambar untuk menutup
+    certDialog.addEventListener('click', function (event) {
+      if (event.target === certDialog) certDialog.close();
+    });
+
+    certDialog.addEventListener('close', function () {
+      root.classList.remove('cert-open');
+    });
+  }
 })();

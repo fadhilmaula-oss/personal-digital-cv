@@ -474,6 +474,15 @@
 
         <ul class="cert-list">
           <li class="cert-item">
+            <button type="button" class="cert-thumb"
+                    data-cert-full="assets/certificates/ccna-ensa.webp"
+                    data-cert-title="CCNA: Enterprise Networking, Security, and Automation"
+                    aria-label="Lihat sertifikat CCNA: Enterprise Networking, Security, and Automation ukuran besar">
+              <img src="assets/certificates/ccna-ensa.webp"
+                   alt="Sertifikat CCNA: Enterprise Networking, Security, and Automation dari Cisco Networking Academy"
+                   loading="lazy" width="160" height="120"
+                   onerror="this.closest('.cert-thumb').hidden=true">
+            </button>
             <div class="cert-info">
               <h3 class="cert-name">CCNA: Enterprise Networking, Security, and Automation</h3>
               <p class="cert-issuer">Cisco Networking Academy</p>
@@ -485,6 +494,15 @@
           </li>
 
           <li class="cert-item">
+            <button type="button" class="cert-thumb"
+                    data-cert-full="assets/certificates/ccna-srwe.webp"
+                    data-cert-title="CCNA: Switching, Routing, and Wireless Essentials"
+                    aria-label="Lihat sertifikat CCNA: Switching, Routing, and Wireless Essentials ukuran besar">
+              <img src="assets/certificates/ccna-srwe.webp"
+                   alt="Sertifikat CCNA: Switching, Routing, and Wireless Essentials dari Cisco Networking Academy"
+                   loading="lazy" width="160" height="120"
+                   onerror="this.closest('.cert-thumb').hidden=true">
+            </button>
             <div class="cert-info">
               <h3 class="cert-name">CCNA: Switching, Routing, and Wireless Essentials</h3>
               <p class="cert-issuer">Cisco Networking Academy</p>
@@ -496,6 +514,15 @@
           </li>
 
           <li class="cert-item">
+            <button type="button" class="cert-thumb"
+                    data-cert-full="assets/certificates/linux-unhatched.webp"
+                    data-cert-title="Linux Unhatched"
+                    aria-label="Lihat sertifikat Linux Unhatched ukuran besar">
+              <img src="assets/certificates/linux-unhatched.webp"
+                   alt="Sertifikat Linux Unhatched dari Cisco Networking Academy"
+                   loading="lazy" width="160" height="120"
+                   onerror="this.closest('.cert-thumb').hidden=true">
+            </button>
             <div class="cert-info">
               <h3 class="cert-name">Linux Unhatched</h3>
               <p class="cert-issuer">Cisco Networking Academy</p>
@@ -572,6 +599,12 @@
       <a href="#top" class="footer-top-link">Kembali ke atas</a>
     </div>
   </footer>
+
+<dialog id="cert-dialog" class="cert-dialog" aria-label="Pratinjau sertifikat" data-lenis-prevent>
+  <button type="button" class="cert-dialog-close" aria-label="Tutup pratinjau">&times;</button>
+  <img src="" alt="">
+  <p class="cert-dialog-caption"></p>
+</dialog>
 
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
