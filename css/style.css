@@ -895,19 +895,32 @@ html[data-theme="dark"] .btn-primary:hover {
 }
 
 /* Keahlian */
+.skills-sections {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.skills-section-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 3rem;
 }
 
+.skills-grid-single {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .skill-group {
   padding-top: 1rem;
   border-top: 1px solid var(--border-subtle);
-}
-
-.skill-group-wide {
-  grid-column: 1 / -1;
 }
 
 .skill-category {
