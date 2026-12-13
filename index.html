@@ -33,12 +33,20 @@
   <script>
     (function () {
       try {
+        var migrated = localStorage.getItem('cv-theme-default-v2');
         var saved = localStorage.getItem('cv-theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
+        var theme = 'dark';
+
+        if (migrated === '1' && (saved === 'dark' || saved === 'light')) {
+          theme = saved;
+        } else {
+          localStorage.setItem('cv-theme-default-v2', '1');
+          localStorage.removeItem('cv-theme');
         }
+
+        document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
-        // Abaikan jika localStorage tidak tersedia
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>

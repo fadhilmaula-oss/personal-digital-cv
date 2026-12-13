@@ -25,7 +25,7 @@
     }
   }
 
-  applyThemeState(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  applyThemeState(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
