@@ -1,0 +1,13 @@
+/* ==========================================================================
+   background.css — kanvas jaringan (node, garis koneksi, paket data, partikel)
+   Dimuat SETELAH css/style.css. Gambar dibuat oleh js/background.js
+   ========================================================================== */
+.network-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* di atas gradasi/gelombang .ambient-backdrop, di bawah semua konten */
+  display: block;
+  pointer-events: none;
+}

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   animations.js — Lenis (smooth scroll) + GSAP/ScrollTrigger
-   1. Smooth scroll
-   2. Judul muncul per kata saat di-scroll
-   3. Animasi masuk kartu
+   animations.js — Lenis (smooth scroll) + GSAP
+   1. Smooth scroll (Lenis) disinkronkan dengan ScrollTrigger
+   2. Judul section muncul per kata
+   3. Urutan kemunculan konten per section: judul -> caption -> isi -> elemen pendukung
    (Hover diatur lewat CSS di animations.css)
    Butuh: gsap, ScrollTrigger, Lenis dimuat lebih dulu di index.html
    ========================================================================== */
@@ -25,7 +25,7 @@
   gsap.registerPlugin(ScrollTrigger);
 
   /* ------------------------------------------------------------------------
-     1. Smooth scroll (Lenis) disinkronkan dengan ScrollTrigger
+     1. Smooth scroll (Lenis)
      ------------------------------------------------------------------------ */
   var lenis = null;
 
@@ -62,6 +62,8 @@
   /* ------------------------------------------------------------------------
      2. Judul muncul per kata
      ------------------------------------------------------------------------ */
+  var titleStartedAt = new WeakMap(); // section -> waktu judulnya mulai beranimasi
+
   function splitWords(el) {
     var text = el.textContent.trim();
     var words = text.split(/\s+/);
@@ -92,6 +94,7 @@
 
   document.querySelectorAll('.hero-title, .section-title').forEach(function (title) {
     var inners = splitWords(title);
+    var section = title.closest('section');
     gsap.set(inners, { yPercent: 115 });
 
     gsap.to(inners, {
@@ -102,13 +105,16 @@
       scrollTrigger: {
         trigger: title,
         start: 'top 88%',
-        once: true
+        once: true,
+        onEnter: function () {
+          if (section) titleStartedAt.set(section, performance.now());
+        }
       }
     });
   });
 
   /* ------------------------------------------------------------------------
-     3. Animasi masuk: bagian hero (saat halaman dibuka) dan kartu (saat scroll)
+     3. Hero: teks pendukung muncul bertahap setelah judul
      ------------------------------------------------------------------------ */
   var heroBits = gsap.utils.toArray('.hero-lead, .hero-meta, .hero-actions');
   gsap.set(heroBits, { opacity: 0, y: 20 });
@@ -117,33 +123,111 @@
     y: 0,
     duration: 0.8,
     ease: 'power3.out',
-    stagger: 0.12,
-    delay: 0.45,
+    stagger: 0.14,
+    delay: 0.55,
     clearProps: 'opacity,transform' // dibersihkan agar hover CSS tetap berfungsi
   });
 
-  var cards = gsap.utils.toArray(
-    '.project-item, .timeline-item, .skill-group, .cert-item, .edu-item, .noc-inspector, .contact-panel'
-  );
-  var distance = window.innerWidth < 768 ? 24 : 36;
+  /* ------------------------------------------------------------------------
+     4. Urutan kemunculan konten tiap section
+        Urutan: judul -> caption -> isi utama -> elemen pendukung (kartu, daftar)
+        Tiap elemen diberi jeda sendiri, sehingga tidak pernah muncul bersamaan.
+     ------------------------------------------------------------------------ */
+  var TEXT_SELECTOR = '.section-intro, .body-prose, .subsection-title';
+  var ALL_SELECTOR =
+    TEXT_SELECTOR + ', .about-photo-wrap, .edu-item, .timeline-item, .noc-inspector, ' +
+    '.project-item, .skill-group, .cert-item, .contact-panel';
 
-  gsap.set(cards, { opacity: 0, y: distance });
+  var candidates = gsap.utils.toArray(ALL_SELECTOR).filter(function (el) {
+    return !el.closest('.project-detail') && !el.closest('.hero');
+  });
 
-  ScrollTrigger.batch(cards, {
-    start: 'top 90%',
-    once: true,
-    onEnter: function (batch) {
-      gsap.to(batch, {
+  // Buang elemen yang berada di dalam elemen lain dalam daftar (hindari animasi ganda)
+  var targets = candidates.filter(function (el) {
+    return !candidates.some(function (other) {
+      return other !== el && other.contains(el);
+    });
+  });
+
+  var isMobile = window.innerWidth < 768;
+
+  targets.forEach(function (el) {
+    var isText = el.matches(TEXT_SELECTOR);
+    gsap.set(el, { opacity: 0, y: isText ? 18 : isMobile ? 24 : 34 });
+  });
+
+  var queue = [];
+  var flushTimer = null;
+
+  function flushQueue() {
+    flushTimer = null;
+    var items = queue.splice(0, queue.length);
+
+    // Urutkan sesuai urutan di halaman (atas ke bawah)
+    items.sort(function (a, b) {
+      return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+
+    // Jeda dasar: konten menunggu judul section memulai animasinya
+    var bySection = new Map();
+
+    items.forEach(function (el) {
+      var section = el.closest('section');
+      var state = bySection.get(section);
+
+      if (!state) {
+        var startedAt = titleStartedAt.get(section);
+        var sinceTitle = startedAt ? (performance.now() - startedAt) / 1000 : 0;
+        state = {
+          base: Math.max(0.12, 0.55 - sinceTitle), // judul dulu, lalu isi
+          order: 0,
+          // "Tentang Saya" diberi irama lebih lambat agar tiap blok terbaca terpisah
+          step: section && section.id === 'tentang' ? 0.24 : 0.14
+        };
+        bySection.set(section, state);
+      }
+
+      var delay;
+      if (el.classList.contains('about-photo-wrap')) {
+        delay = 0.1; // foto mengikuti judul, tanpa menunggu teks
+      } else {
+        delay = state.base + state.order * state.step;
+        state.order += 1;
+      }
+
+      gsap.to(el, {
         opacity: 1,
         y: 0,
-        duration: 0.85,
+        duration: 0.9,
+        delay: delay,
         ease: 'power3.out',
-        stagger: 0.12,
-        overwrite: true,
-        clearProps: 'opacity,transform'
+        clearProps: 'opacity,transform' // dibersihkan agar hover CSS tetap berfungsi
       });
-    }
-  });
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          queue.push(entry.target);
+        });
+        if (queue.length && !flushTimer) {
+          flushTimer = setTimeout(flushQueue, 70);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }
+    );
+
+    targets.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    // Browser lama tanpa IntersectionObserver: tampilkan langsung
+    gsap.set(targets, { opacity: 1, y: 0, clearProps: 'opacity,transform' });
+  }
 
   /* ------------------------------------------------------------------------
      Semua keadaan awal sudah dipasang: tampilkan halaman, lalu hitung ulang posisi

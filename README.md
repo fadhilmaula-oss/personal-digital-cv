@@ -1,71 +1,103 @@
 # Personal Digital CV — Muhammad Fadhil Maula
 
-Website Personal Digital CV yang dibangun untuk tugas mata kuliah **Manajemen Jaringan Telekomunikasi** dan dirancang sebagai portofolio web statis untuk dipublikasikan melalui GitHub dan Vercel.
+Website CV pribadi yang dibuat untuk tugas mata kuliah **Manajemen Jaringan Telekomunikasi** (Politeknik Negeri Semarang) dengan metode **Vibe Coding**, yaitu pengembangan aplikasi dengan bantuan AI Coding Agent.
 
-Desain mengusung konsep **Editorial Slate & Signal Arc**: tipografi yang tenang dan mudah dibaca, tata letak asimetris tanpa kartu seragam, serta komponen interaktif **Alur Pemantauan Site Wilayah 3T (NOC MSS BAKTI)** yang terinspirasi langsung dari pengalaman operasional jaringan telekomunikasi.
+- **Website:** https://cvfadhilmaula.vercel.app
+- **Repository:** https://github.com/fadhilmaula-oss/personal-digital-cv
 
-## Teknologi yang Digunakan
+## Tentang proyek
 
-- **HTML5** semantik (`header`, `nav`, `main`, `section`, `aside`, `footer`) dengan metadata SEO dasar dan Open Graph (`lang="id"`).
-- **CSS3** menggunakan *custom properties* (variabel CSS untuk mode terang dan gelap), Grid, Flexbox, dan dukungan `prefers-reduced-motion`.
-- **JavaScript (Vanilla)** tanpa framework dan tanpa backend untuk:
-  - Toggle mode terang/gelap yang tersimpan di `localStorage`.
-  - Navigasi *sticky* dengan penyorotan section aktif saat *scroll* (`IntersectionObserver`) dan menu seluler responsif.
-  - Tombol **Salin email** dengan umpan balik langsung (`Email disalin`).
-  - Buka/tutup rincian studi kasus proyek.
-  - Tab interaktif alur pemantauan site NOC (dapat dioperasikan dengan keyboard dan klik).
-- **Google Fonts**: `Newsreader` (judul) dan `Public Sans` (isi teks & antarmuka).
+Website ini memperkenalkan saya sebagai mahasiswa Sarjana Terapan Teknik Telekomunikasi dengan pengalaman magang sebagai Network Operations Center (NOC) pada proyek MSS BAKTI. Konsep visualnya mengambil motif sinyal dan gelombang radio dari dunia telekomunikasi, dengan tema gelap sebagai tampilan awal dan mode terang sebagai pilihan.
 
-## Struktur Folder
+## Isi website
 
-```text
+Profil, Tentang Saya, Pendidikan, Pengalaman (lengkap dengan alur pemantauan site 3T), Proyek Kampus, Keahlian, Sertifikat (dengan pratinjau foto), dan Kontak.
+
+## Fitur dan interaksi
+
+- Mode gelap sebagai tampilan awal, dengan tombol ganti tema (pilihan tersimpan di browser)
+- Navigasi sticky berefek kaca (*liquid glass*) saat di-scroll, dengan penanda section aktif
+- Tombol **Hubungi Saya** yang membawa pengunjung ke bagian Kontak dengan smooth scroll
+- Smooth scrolling (Lenis) dan animasi masuk berbasis scroll (GSAP + ScrollTrigger): judul muncul per kata dan kartu masuk bertahap
+- Latar bertema jaringan telekomunikasi: node, garis koneksi, paket data yang mengalir, dan partikel digital (subtle, mengikuti tema gelap/terang)
+- Konten tiap section muncul bertahap: judul, lalu caption, lalu isi dan elemen pendukung
+- Rincian proyek yang bisa dibuka dan ditutup, serta tab interaktif alur pemantauan NOC
+- Galeri foto dokumentasi magang dan proyek kampus dengan lightbox (navigasi tombol, panah keyboard, dan geser jari)
+- Tombol salin email, unduh CV (PDF), dan pratinjau sertifikat dalam jendela pop-up
+- Responsif untuk desktop, tablet, dan smartphone; mendukung navigasi keyboard dan preferensi *reduced motion*
+
+## Teknologi
+
+| Kebutuhan | Yang digunakan |
+| --- | --- |
+| Struktur, tampilan, interaksi | HTML5, CSS3, JavaScript (vanilla) |
+| Animasi | [GSAP 3.13](https://gsap.com/) + ScrollTrigger |
+| Smooth scroll | [Lenis 1.3](https://github.com/darkroomengineering/lenis) |
+| Font | Newsreader dan Public Sans (Google Fonts) |
+| Hosting | Vercel (situs statis, tanpa build) |
+
+GSAP dan Lenis dimuat lewat CDN. Tidak ada backend, database, maupun API berbayar.
+
+## Struktur folder
+
+```
 personal-digital-cv/
 ├── index.html
 ├── css/
-│   └── style.css
+│   ├── style.css        # gaya utama, tema terang/gelap
+│   ├── animations.css   # gaya animasi dan hover
+│   ├── header.css       # posisi header dan tombol Hubungi Saya
+│   ├── background.css   # kanvas latar jaringan
+│   └── gallery.css      # galeri foto dan lightbox
 ├── js/
-│   └── main.js
+│   ├── main.js          # tema, navigasi, salin email, tab NOC, pratinjau sertifikat
+│   ├── animations.js    # Lenis + GSAP: smooth scroll, judul per kata, urutan kemunculan konten
+│   ├── background.js    # animasi latar jaringan (canvas)
+│   └── gallery.js       # lightbox galeri foto
 ├── assets/
-│   ├── cv.pdf            # Placeholder — ganti dengan CV PDF asli
-│   ├── favicon.svg
-│   ├── foto.webp         # Placeholder — ganti dengan foto profil asli
-│   ├── og-cover.png
-│   └── projects/         # Simpan foto/screenshot proyek di sini
-└── README.md
+│   ├── certificates/    # foto sertifikat
+│   ├── gallery/         # foto dokumentasi (magang/ dan proyek/)
+│   ├── foto.webp
+│   ├── cv.pdf
+│   └── favicon.svg
+├── .agents/skills/cv-aesthetic-design/   # skill desain untuk AI coding agent
+└── AGENTS.md            # instruksi proyek untuk AI coding agent
 ```
 
-## Cara Menjalankan Secara Lokal
+## Menjalankan di komputer sendiri
 
-Karena seluruh halaman bersifat statis tanpa backend maupun proses *build*, proyek ini dapat langsung dijalankan dari server lokal sederhana.
-
-**Menggunakan Python:**
+Karena situs ini statis, cukup jalankan server lokal dari folder proyek:
 
 ```bash
-python -m http.server 8080
+# pilih salah satu
+python -m http.server 8000
+npx serve .
 ```
 
-Lalu buka `http://localhost:8080` di browser.
+Lalu buka `http://localhost:8000`. Bisa juga memakai ekstensi *Live Server* di VS Code.
 
-**Atau menggunakan ekstensi Live Server** di VS Code / editor sejenis dengan membuka `index.html`.
+## Deploy
 
-## Live Demo & Tautan
+Repository ini terhubung ke Vercel (Framework Preset: **Other**, tanpa build command). Setiap `git push` ke branch `main` otomatis membuat deployment baru.
 
-- Live Demo (Vercel): `https://TODO-isi-url-vercel-anda.vercel.app` *(placeholder — perbarui setelah deploy)*
-- Repositori GitHub: [github.com/fadhilmaula-oss/personal-digital-cv](https://github.com/fadhilmaula-oss/personal-digital-cv)
-- Profil GitHub: [github.com/fadhilmaula-oss](https://github.com/fadhilmaula-oss)
-- Profil LinkedIn: `<!-- TODO: tambahkan tautan profil LinkedIn Anda -->`
+## Proses Vibe Coding
 
-## Daftar Bagian yang Perlu Dilengkapi (`TODO`)
+- **AI Coding Agent:** Google Antigravity untuk membangun dan menjalankan proyek di laptop
+- **Asisten AI tambahan:** Claude, untuk menyusun prompt, merancang skill desain, dan merevisi kode
+- **Alur kerja:**
+  1. Menyusun prompt bertahap: rencana desain (3 opsi arah visual) → pembangunan website → kritik dan perbaikan → pengisian data asli.
+  2. Memasang skill desain khusus (`.agents/skills/cv-aesthetic-design`) dan `AGENTS.md` agar agent menghindari tampilan generik bergaya template.
+  3. Memeriksa hasil di localhost (desktop dan mobile), lalu memperbaiki iteratif.
+  4. Push ke GitHub dan deploy otomatis ke Vercel.
+- **Revisi lanjutan:** efek kaca, smooth scroll, animasi per kata, urutan kemunculan konten, latar jaringan, foto sertifikat, galeri dokumentasi, dan tombol kontak dikerjakan lewat prompt revisi per fitur.
 
-Cari komentar `<!-- TODO` di dalam `index.html` untuk melengkapi data pribadi Anda sebelum dipublikasikan:
+Seluruh isi (teks, data pengalaman, proyek, dan sertifikat) berasal dari CV pribadi saya; AI membantu pada struktur kode, desain, dan penulisan ulang kalimat.
 
-1. Ganti `assets/foto.webp` dengan foto profil asli Anda (format `.webp` disarankan).
-2. Ganti `assets/cv.pdf` dengan file CV PDF asli Anda.
-3. Tambahkan URL profil **LinkedIn** lengkap pada bagian Kontak di `index.html` dan `README.md` (tautan GitHub `https://github.com/fadhilmaula-oss` sudah terpasang).
-4. Tambahkan gambar/screenshot proyek di `assets/projects/` serta angka hasil terukur bila ada.
-5. Lengkapi 1–2 kalimat minat pribadi, riwayat SMA/SMK (opsional), pengalaman organisasi/kepanitiaan (opsional), dan tautan verifikasi sertifikat Credly (opsional).
-6. Pastikan tidak ada data sensitif (nomor HP pribadi, alamat rumah lengkap, NIK, atau tanggal lahir lengkap) sebelum repositori dibuat publik.
+## Privasi
 
-## Keterangan Pembuatan
+Hanya informasi yang aman dipublikasikan yang dicantumkan: nama, email profesional, tautan LinkedIn dan GitHub. Alamat rumah, nomor identitas, dan nomor telepon tidak ditampilkan.
 
-Website ini dibuat dengan metode **vibe coding** menggunakan **Google Antigravity**.
+## Penulis
+
+**Muhammad Fadhil Maula** — Teknik Telekomunikasi, Politeknik Negeri Semarang
+GitHub: [@fadhilmaula-oss](https://github.com/fadhilmaula-oss) · LinkedIn: [muhammad-fadhil-maula](https://www.linkedin.com/in/muhammad-fadhil-maula/)

@@ -1,0 +1,120 @@
+/* ==========================================================================
+   header.css — posisi header & tombol "Hubungi Saya"
+   Dimuat SETELAH css/style.css dan css/animations.css
+   ========================================================================== */
+
+:root {
+  /* Lebar maksimum isi header. Naikkan/turunkan angka ini untuk menggeser
+     "Personal Digital CV" lebih ke kiri / lebih ke tengah. */
+  --header-max: 1360px;
+}
+
+/* Header lebih lebar dari konten utama agar logo ada di sisi kiri layar,
+   dengan padding yang sama seperti container (clamp 1.25rem - 2.5rem) */
+.site-header .header-inner {
+  max-width: var(--header-max);
+}
+
+/* --- Tombol "Hubungi Saya" ------------------------------------------------ */
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.25s var(--ease-out),
+    box-shadow 0.2s ease;
+}
+
+.header-cta svg {
+  flex-shrink: 0;
+}
+
+.header-cta:hover {
+  background-color: var(--accent-hover);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .header-cta,
+html[data-theme="dark"] .header-cta:hover {
+  color: #0D1520;
+}
+
+.header-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .header-cta:hover {
+    transform: translateY(-1px);
+  }
+  .header-cta:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Tombol di dalam menu seluler: hanya tampil di layar sangat kecil */
+.mobile-nav-cta-item {
+  display: none;
+}
+
+/* --- Responsif ------------------------------------------------------------ */
+
+/* Desktop sempit: navigasi + aksi dirapatkan agar tidak berdesakan */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .nav-list {
+    gap: 1.1rem;
+  }
+  .theme-label {
+    display: none;
+  }
+  .header-cta {
+    padding-inline: 0.65rem;
+  }
+  .header-cta span {
+    display: none;
+  }
+}
+
+/* Layar sangat kecil: tombol pindah ke dalam menu seluler agar header tidak penuh */
+@media (max-width: 560px) {
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-nav-cta-item {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .mobile-nav-cta {
+    text-align: center;
+    background-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .mobile-nav-cta:hover,
+  .mobile-nav-cta.is-active {
+    background-color: var(--accent-hover);
+    color: #FFFFFF;
+  }
+
+  html[data-theme="dark"] .mobile-nav-cta,
+  html[data-theme="dark"] .mobile-nav-cta:hover,
+  html[data-theme="dark"] .mobile-nav-cta.is-active {
+    color: #0D1520;
+  }
+}

@@ -11,9 +11,17 @@
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Muhammad Fadhil Maula — Teknik Telekomunikasi &amp; NOC">
   <meta property="og:description" content="Mahasiswa Teknik Telekomunikasi Polines dengan pengalaman magang Network Operations Center (NOC) pada proyek MSS BAKTI.">
-  <meta property="og:image" content="assets/og-cover.png">
-  <!-- TODO: isi meta og:url setelah website dideploy ke Vercel -->
-  <!-- <meta property="og:url" content="https://username.vercel.app/"> -->
+  <meta property="og:site_name" content="Muhammad Fadhil Maula — Personal Digital CV">
+  <meta property="og:url" content="https://cvfadhilmaula.vercel.app/">
+  <meta property="og:image" content="https://cvfadhilmaula.vercel.app/assets/og-cover.png">
+  <meta property="og:image:alt" content="Muhammad Fadhil Maula — Mahasiswa Teknik Telekomunikasi dan NOC Intern">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muhammad Fadhil Maula — Teknik Telekomunikasi &amp; NOC">
+  <meta name="twitter:description" content="Mahasiswa Teknik Telekomunikasi Polines dengan pengalaman magang Network Operations Center (NOC) pada proyek MSS BAKTI.">
+  <meta name="twitter:image" content="https://cvfadhilmaula.vercel.app/assets/og-cover.png">
+  <link rel="canonical" href="https://cvfadhilmaula.vercel.app/">
+  <meta name="theme-color" content="#0B121C" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -46,9 +54,15 @@
   })();
 </script>
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/background.css">
+<link rel="stylesheet" href="css/gallery.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <!-- Latar jaringan: node, garis koneksi, paket data (digambar oleh js/background.js) -->
+  <canvas id="network-bg" class="network-bg" aria-hidden="true"></canvas>
 
   <!-- Latar halus gradasi + gelombang sinyal radio (berjalan pelan di belakang elemen kaca) -->
   <div class="ambient-backdrop" aria-hidden="true">
@@ -100,6 +114,14 @@
           <span class="theme-label" id="theme-label">Gelap</span>
         </button>
 
+        <a href="#kontak" class="header-cta" aria-label="Hubungi saya, menuju bagian Kontak">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+          <span>Hubungi Saya</span>
+        </a>
+
         <button
           type="button"
           class="menu-toggle"
@@ -125,6 +147,7 @@
         <li><a href="#keahlian" class="mobile-nav-link">Keahlian</a></li>
         <li><a href="#sertifikat" class="mobile-nav-link">Sertifikat</a></li>
         <li><a href="#kontak" class="mobile-nav-link">Kontak</a></li>
+        <li class="mobile-nav-cta-item"><a href="#kontak" class="mobile-nav-link mobile-nav-cta">Hubungi Saya</a></li>
       </ul>
     </nav>
   </header>
@@ -193,10 +216,10 @@
         <div class="about-content">
           <h2 id="tentang-title" class="section-title">Tentang Saya</h2>
           <p class="body-prose">
-            Mahasiswa tingkat akhir Program Sarjana Terapan (D4) Teknik Telekomunikasi di Politeknik Negeri Semarang dengan fokus pada rekayasa jaringan IP, transmisi serat optik, komunikasi nirkabel, dan Internet of Things (IoT). Memiliki kompetensi dalam konfigurasi jaringan menggunakan Cisco dan MikroTik, meliputi protokol TCP/IP, VLAN, OSPF, dan ACL. Memahami jaringan serat optik FTTH, termasuk fusion splicing dan instrumen pengujian seperti OptiSystem, OTDR, dan OPM. Selain itu, memiliki pemahaman mengenai arsitektur jaringan seluler dan sistem komunikasi radio menggunakan Atoll dan VSAT. 
-            
+            Mahasiswa tingkat akhir Program Sarjana Terapan (D4) Teknik Telekomunikasi di Politeknik Negeri Semarang dengan fokus pada rekayasa jaringan IP, transmisi serat optik, komunikasi nirkabel, dan Internet of Things (IoT). Memiliki kompetensi dalam konfigurasi jaringan menggunakan Cisco dan MikroTik, meliputi protokol TCP/IP, VLAN, OSPF, dan ACL. Memahami jaringan serat optik FTTH, termasuk fusion splicing dan instrumen pengujian seperti OptiSystem, OTDR, dan OPM. Selain itu, memiliki pemahaman mengenai arsitektur jaringan seluler dan sistem komunikasi radio menggunakan Atoll dan VSAT.
+          </p>
+          <p class="body-prose">
             Memiliki pengalaman praktis di lingkungan operasional divisi Network Operations Center (NOC), khususnya dalam pemantauan dan pemeliharaan stabilitas infrastruktur BTS, VSAT, serta sistem catu daya secara real-time menggunakan PRTG Network Monitor dan platform OSS. Terlibat dalam pengelolaan insiden, pemantauan kinerja jaringan, serta pelaksanaan diagnostik dan troubleshooting jarak jauh. Dalam bidang pengembangan sistem terapan, aktif merancang dan mengembangkan sistem telemonitoring berbasis embedded systems menggunakan ESP32/ESP32-S3, C++, dan Python, dengan integrasi protokol MQTT dan Node-RED. Memiliki ketertarikan pada analisis kualitas layanan jaringan melalui parameter Quality of Service (QoS) sebagai bagian dari evaluasi kinerja sistem komunikasi.
-            
           </p>
           <!-- TODO: tambahkan 1–2 kalimat mengenai minat atau karakter pribadi Anda -->
 
@@ -241,6 +264,27 @@
                 <li>Memantau dan menganalisis kinerja site telekomunikasi (indikator BTS, VSAT, dan panel surya) di wilayah 3T untuk mencapai target SLA di atas 97%.</li>
                 <li>Menganalisis dan menyelesaikan masalah secara remote pada perangkat jaringan (routing, VLAN, modem) dan infrastruktur BTS menggunakan website monitoring internal dan PRTG.</li>
                 <li>Berkoordinasi langsung dengan Local Coordinator (LC) dan teknisi lapangan untuk mengoptimalkan kinerja site dan menyelesaikan gangguan jaringan fisik.</li>
+              </ul>
+              <!-- Galeri dokumentasi magang: foto di assets/gallery/magang/ (lihat PANDUAN-FOTO.md) -->
+              <ul class="gallery" aria-label="Dokumentasi magang NOC">
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="magang" data-full="assets/gallery/magang/magang-01.webp" data-caption="Dokumentasi magang NOC di PT BKU (1)">
+                    <img src="assets/gallery/magang/magang-01.webp" alt="Dokumentasi magang NOC di PT BKU (1)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="magang" data-full="assets/gallery/magang/magang-02.webp" data-caption="Dokumentasi magang NOC di PT BKU (2)">
+                    <img src="assets/gallery/magang/magang-02.webp" alt="Dokumentasi magang NOC di PT BKU (2)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="magang" data-full="assets/gallery/magang/magang-03.webp" data-caption="Dokumentasi magang NOC di PT BKU (3)">
+                    <img src="assets/gallery/magang/magang-03.webp" alt="Dokumentasi magang NOC di PT BKU (3)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
               </ul>
             </div>
           </li>
@@ -363,7 +407,21 @@
                   </dd>
                 </div>
               </dl>
-              <!-- TODO: simpan foto/screenshot simulasi Atoll di assets/projects/lte-atoll.webp lalu tampilkan di sini -->
+              <!-- Galeri foto: assets/gallery/proyek/lte-atoll-01.webp dst. -->
+              <ul class="gallery" aria-label="Dokumentasi proyek perancangan jaringan 4G LTE">
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="proyek-1" data-full="assets/gallery/proyek/lte-atoll-01.webp" data-caption="Simulasi jaringan 4G LTE dengan Atoll (1)">
+                    <img src="assets/gallery/proyek/lte-atoll-01.webp" alt="Simulasi jaringan 4G LTE dengan Atoll (1)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="proyek-1" data-full="assets/gallery/proyek/lte-atoll-02.webp" data-caption="Simulasi jaringan 4G LTE dengan Atoll (2)">
+                    <img src="assets/gallery/proyek/lte-atoll-02.webp" alt="Simulasi jaringan 4G LTE dengan Atoll (2)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+              </ul>
             </div>
           </article>
 
@@ -398,7 +456,21 @@
                   </dd>
                 </div>
               </dl>
-              <!-- TODO: simpan foto/screenshot dashboard Node-RED di assets/projects/iot-kangkung.webp lalu tampilkan di sini -->
+              <!-- Galeri foto: assets/gallery/proyek/iot-kangkung-01.webp dst. -->
+              <ul class="gallery" aria-label="Dokumentasi proyek monitoring dan penyiraman otomatis kangkung">
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="proyek-2" data-full="assets/gallery/proyek/iot-kangkung-01.webp" data-caption="Sistem IoT monitoring dan penyiraman kangkung (1)">
+                    <img src="assets/gallery/proyek/iot-kangkung-01.webp" alt="Sistem IoT monitoring dan penyiraman kangkung (1)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="proyek-2" data-full="assets/gallery/proyek/iot-kangkung-02.webp" data-caption="Sistem IoT monitoring dan penyiraman kangkung (2)">
+                    <img src="assets/gallery/proyek/iot-kangkung-02.webp" alt="Sistem IoT monitoring dan penyiraman kangkung (2)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+              </ul>
             </div>
           </article>
 
@@ -433,7 +505,21 @@
                   </dd>
                 </div>
               </dl>
-              <!-- TODO: simpan screenshot topologi Packet Tracer di assets/projects/jaringan-kampus.webp lalu tampilkan di sini -->
+              <!-- Galeri foto: assets/gallery/proyek/packet-tracer-kampus-01.webp dst. -->
+              <ul class="gallery" aria-label="Dokumentasi proyek desain jaringan kampus">
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="proyek-3" data-full="assets/gallery/proyek/packet-tracer-kampus-01.webp" data-caption="Desain jaringan kampus di Cisco Packet Tracer (1)">
+                    <img src="assets/gallery/proyek/packet-tracer-kampus-01.webp" alt="Desain jaringan kampus di Cisco Packet Tracer (1)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+                <li class="gallery-item">
+                  <button type="button" class="gallery-thumb" data-gallery="proyek-3" data-full="assets/gallery/proyek/packet-tracer-kampus-02.webp" data-caption="Desain jaringan kampus di Cisco Packet Tracer (2)">
+                    <img src="assets/gallery/proyek/packet-tracer-kampus-02.webp" alt="Desain jaringan kampus di Cisco Packet Tracer (2)" loading="lazy" width="400" height="300"
+                         onerror="this.closest('.gallery-item').remove()">
+                  </button>
+                </li>
+              </ul>
             </div>
           </article>
         </div>
@@ -614,10 +700,25 @@
   <p class="cert-dialog-caption"></p>
 </dialog>
 
+<dialog id="gallery-dialog" class="gallery-dialog" aria-label="Pratinjau foto dokumentasi" data-lenis-prevent>
+  <button type="button" class="gallery-dialog-close" aria-label="Tutup pratinjau">&times;</button>
+  <button type="button" class="gallery-dialog-nav gallery-dialog-prev" aria-label="Foto sebelumnya">&#8249;</button>
+  <button type="button" class="gallery-dialog-nav gallery-dialog-next" aria-label="Foto berikutnya">&#8250;</button>
+  <figure class="gallery-dialog-figure">
+    <img src="" alt="">
+    <div class="gallery-dialog-bar">
+      <figcaption class="gallery-dialog-caption"></figcaption>
+      <span class="gallery-dialog-counter"></span>
+    </div>
+  </figure>
+</dialog>
+
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 <script src="js/main.js" defer></script>
 <script src="js/animations.js" defer></script>
+<script src="js/background.js" defer></script>
+<script src="js/gallery.js" defer></script>
 </body>
 </html>

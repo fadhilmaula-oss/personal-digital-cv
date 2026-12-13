@@ -1,0 +1,187 @@
+/* ==========================================================================
+   gallery.css — galeri foto dokumentasi + lightbox
+   Dimuat SETELAH css/style.css
+   ========================================================================== */
+
+/* --- Galeri (grid responsif) ---------------------------------------------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+/* Sembunyikan galeri yang semua fotonya belum tersedia */
+.gallery:not(:has(.gallery-item)),
+.gallery[hidden] {
+  display: none;
+}
+
+.gallery-item {
+  margin: 0;
+}
+
+.gallery-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--glass-fallback-bg);
+  cursor: zoom-in;
+}
+
+.gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-thumb:hover img {
+    transform: scale(1.06);
+  }
+}
+
+.gallery-thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 479px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+/* --- Lightbox -------------------------------------------------------------- */
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.gallery-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 1000px);
+  max-height: 94vh;
+  padding: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-fallback-bg);
+  color: var(--text-primary);
+  overscroll-behavior: contain;
+}
+
+.gallery-dialog::backdrop {
+  background: rgba(8, 15, 26, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.gallery-dialog-figure {
+  margin: 0;
+}
+
+.gallery-dialog img {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 6px;
+  touch-action: pan-y;
+}
+
+.gallery-dialog-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.gallery-dialog-caption {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.gallery-dialog-counter {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.gallery-dialog-close,
+.gallery-dialog-nav {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--glass-btn-bg);
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.gallery-dialog-close:hover,
+.gallery-dialog-nav:hover {
+  background: var(--bg-elevated);
+}
+
+.gallery-dialog-close:focus-visible,
+.gallery-dialog-nav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gallery-dialog-close {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+
+.gallery-dialog-nav {
+  top: 40%;
+}
+
+.gallery-dialog-prev {
+  left: 1.5rem;
+}
+
+.gallery-dialog-next {
+  right: 1.5rem;
+}
+
+.gallery-dialog-nav[hidden],
+.gallery-dialog-counter[hidden] {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .gallery-dialog {
+    padding: 0.6rem;
+  }
+  .gallery-dialog-close {
+    top: 1rem;
+    right: 1rem;
+  }
+  .gallery-dialog-prev {
+    left: 1rem;
+  }
+  .gallery-dialog-next {
+    right: 1rem;
+  }
+}
