@@ -48,6 +48,7 @@ personal-digital-cv/
 │   ├── animations.css   # gaya animasi dan hover
 │   ├── header.css       # posisi header dan tombol Hubungi Saya
 │   ├── background.css   # kanvas latar jaringan
+│   ├── sections.css     # ringkasan hero dan section Pendidikan
 │   └── gallery.css      # galeri foto dan lightbox
 ├── js/
 │   ├── main.js          # tema, navigasi, salin email, tab NOC, pratinjau sertifikat

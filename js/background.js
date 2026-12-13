@@ -24,6 +24,7 @@
   var nodes = [];
   var packets = [];
   var particles = [];
+  var streaks = [];
   var rafId = 0;
   var lastTime = 0;
   var spawnTimer = 0;
@@ -34,10 +35,10 @@
   function readTheme() {
     var dark = root.getAttribute('data-theme') === 'dark';
     palette = dark
-      ? { node: '147,197,253', line: '96,165,250', packet: '186,224,255',
-          lineAlpha: 0.16, nodeAlpha: 0.5, packetAlpha: 0.85, particleAlpha: 0.3 }
-      : { node: '11,92,173', line: '11,92,173', packet: '8,71,136',
-          lineAlpha: 0.12, nodeAlpha: 0.32, packetAlpha: 0.6, particleAlpha: 0.2 };
+      ? { node: '147,197,253', line: '96,165,250', packet: '190,226,255', streak: '125,190,255',
+          lineAlpha: 0.26, nodeAlpha: 0.8, packetAlpha: 0.95, particleAlpha: 0.5, streakAlpha: 0.28, glowAlpha: 0.1 }
+      : { node: '11,92,173', line: '11,92,173', packet: '8,71,136', streak: '11,92,173',
+          lineAlpha: 0.18, nodeAlpha: 0.55, packetAlpha: 0.8, particleAlpha: 0.32, streakAlpha: 0.16, glowAlpha: 0.07 };
   }
 
   function rand(min, max) {
@@ -57,16 +58,16 @@
 
     linkDist = small ? 120 : 165;
 
-    var nodeCount = Math.round((width * height) / (small ? 20000 : 26000));
-    nodeCount = Math.max(small ? 14 : 22, Math.min(nodeCount, small ? 30 : 58));
+    var nodeCount = Math.round((width * height) / (small ? 17000 : 21000));
+    nodeCount = Math.max(small ? 16 : 26, Math.min(nodeCount, small ? 34 : 68));
 
     nodes = [];
     for (var i = 0; i < nodeCount; i++) {
       nodes.push({
         x: rand(0, width),
         y: rand(0, height),
-        vx: rand(-0.11, 0.11),
-        vy: rand(-0.11, 0.11),
+        vx: rand(-0.3, 0.3),
+        vy: rand(-0.3, 0.3),
         r: rand(1.1, 2.1),
         phase: rand(0, Math.PI * 2)
       });
@@ -78,13 +79,31 @@
       particles.push({
         x: rand(0, width),
         y: rand(0, height),
-        vy: rand(-0.22, -0.06),
+        vy: rand(-0.55, -0.18),
         size: rand(0.8, 1.6),
         phase: rand(0, Math.PI * 2)
       });
     }
 
+    // Aliran data: garis tipis yang melintas pelan, seperti data di serat optik
+    streaks = [];
+    var streakCount = small ? 3 : 6;
+    for (var m = 0; m < streakCount; m++) {
+      streaks.push(newStreak(true));
+    }
+
     packets = [];
+  }
+
+  function newStreak(anywhere) {
+    var len = rand(90, 240);
+    return {
+      y: rand(0.05, 0.95) * height,
+      x: anywhere ? rand(-len, width) : -len,
+      len: len,
+      speed: rand(1.2, 2.6),
+      alpha: rand(0.5, 1)
+    };
   }
 
   function neighbors(index) {
@@ -101,7 +120,7 @@
 
   /* --- Paket data: bergerak dari node ke node tetangganya ------------------- */
   function spawnPacket() {
-    var maxPackets = small ? 4 : 8;
+    var maxPackets = small ? 5 : 11;
     if (packets.length >= maxPackets || nodes.length < 2) return;
 
     var from = Math.floor(Math.random() * nodes.length);
@@ -131,6 +150,12 @@
       else if (n.y > height + 20) n.y = -20;
     }
 
+    for (i = 0; i < streaks.length; i++) {
+      var st = streaks[i];
+      st.x += st.speed * dt;
+      if (st.x > width + 10) streaks[i] = newStreak(false);
+    }
+
     for (i = 0; i < particles.length; i++) {
       var p = particles[i];
       p.y += p.vy * dt;
@@ -154,7 +179,7 @@
         continue;
       }
 
-      k.t += (0.9 * dt) / dist; // kecepatan tetap dalam piksel, bukan dalam persen jarak
+      k.t += (1.7 * dt) / dist; // kecepatan tetap dalam piksel, bukan dalam persen jarak
 
       if (k.t >= 1) {
         k.hops += 1;
@@ -174,6 +199,20 @@
   function draw() {
     ctx.clearRect(0, 0, width, height);
     var i, j;
+
+    // Aliran data (garis yang melintas)
+    for (i = 0; i < streaks.length; i++) {
+      var sk = streaks[i];
+      var sg = ctx.createLinearGradient(sk.x - sk.len, sk.y, sk.x, sk.y);
+      sg.addColorStop(0, 'rgba(' + palette.streak + ',0)');
+      sg.addColorStop(1, 'rgba(' + palette.streak + ',' + (palette.streakAlpha * sk.alpha).toFixed(3) + ')');
+      ctx.strokeStyle = sg;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(sk.x - sk.len, sk.y);
+      ctx.lineTo(sk.x, sk.y);
+      ctx.stroke();
+    }
 
     // Garis koneksi antar node
     ctx.lineWidth = 1;
@@ -214,6 +253,12 @@
     for (i = 0; i < nodes.length; i++) {
       var n = nodes[i];
       var pulse = 0.75 + 0.25 * Math.sin(n.phase);
+      // lingkaran cahaya halus di sekeliling node
+      ctx.fillStyle = 'rgba(' + palette.node + ',' + (palette.glowAlpha * pulse).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.fillStyle = 'rgba(' + palette.node + ',' + (palette.nodeAlpha * pulse).toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
@@ -243,7 +288,7 @@
       grad.addColorStop(0, 'rgba(' + palette.packet + ',0)');
       grad.addColorStop(1, 'rgba(' + palette.packet + ',' + palette.packetAlpha + ')');
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(tx, ty);
       ctx.lineTo(x, y);
@@ -251,7 +296,7 @@
 
       ctx.fillStyle = 'rgba(' + palette.packet + ',' + palette.packetAlpha + ')';
       ctx.beginPath();
-      ctx.arc(x, y, 2, 0, Math.PI * 2);
+      ctx.arc(x, y, 2.4, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -262,7 +307,7 @@
     lastTime = now;
 
     spawnTimer += dt;
-    if (spawnTimer > 40) { // sekitar tiap 0,7 detik
+    if (spawnTimer > 28) { // sekitar tiap 0,45 detik
       spawnTimer = 0;
       spawnPacket();
     }

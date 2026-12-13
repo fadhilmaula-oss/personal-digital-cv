@@ -116,7 +116,7 @@
   /* ------------------------------------------------------------------------
      3. Hero: teks pendukung muncul bertahap setelah judul
      ------------------------------------------------------------------------ */
-  var heroBits = gsap.utils.toArray('.hero-lead, .hero-meta, .hero-actions');
+  var heroBits = gsap.utils.toArray('.hero-lead, .hero-meta, .hero-actions, .hero-summary');
   gsap.set(heroBits, { opacity: 0, y: 20 });
   gsap.to(heroBits, {
     opacity: 1,
