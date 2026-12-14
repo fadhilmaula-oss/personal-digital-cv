@@ -42,21 +42,21 @@
 }
 
 html[data-theme="dark"] {
-  --bg-page: #0A0D0C;
-  --bg-surface: #111613;
-  --bg-elevated: #171D19;
-  --text-primary: #F2F4F0;
-  --text-secondary: #A9B2AC;
+  --bg-page: #111817;
+  --bg-surface: #19211E;
+  --bg-elevated: #202925;
+  --text-primary: #F4F6F2;
+  --text-secondary: #BBC5BF;
   --accent: #86C6A9;
   --accent-hover: #B1DEC8;
   --accent-soft: #183127;
-  --border-subtle: #29312D;
+  --border-subtle: #334139;
 
   --ambient-gradient:
-    radial-gradient(circle at 86% 12%, rgba(96, 165, 250, 0.14), transparent 46%),
-    radial-gradient(circle at 12% 78%, rgba(56, 189, 248, 0.09), transparent 44%),
-    linear-gradient(180deg, #0B121C 0%, #101B2B 52%, #0C1420 100%);
-  --wave-stroke: rgba(96, 165, 250, 0.16);
+    radial-gradient(circle at 82% 12%, rgba(134, 198, 169, 0.13), transparent 42%),
+    radial-gradient(circle at 12% 72%, rgba(96, 165, 250, 0.07), transparent 38%),
+    linear-gradient(180deg, #111817 0%, #131C19 55%, #101614 100%);
+  --wave-stroke: rgba(162, 209, 188, 0.12);
 
   --glass-fallback-bg: rgba(19, 31, 48, 0.94);
   --glass-bg: rgba(19, 32, 49, 0.6);
@@ -191,7 +191,7 @@ html[data-theme="dark"] .skip-link {
   position: absolute;
   inset: -20%;
   background:
-    linear-gradient(115deg, transparent 30%, rgba(134, 198, 169, 0.055) 47%, transparent 58%),
+    linear-gradient(115deg, transparent 30%, rgba(134, 198, 169, 0.09) 47%, transparent 58%),
     repeating-linear-gradient(0deg, transparent 0 47px, var(--wave-stroke) 48px 49px);
   transform: translate3d(-4%, 0, 0);
   animation: wallpaperDrift 18s ease-in-out infinite alternate;
@@ -788,6 +788,7 @@ html[data-theme="dark"] .btn-primary:hover {
   margin-top: 4.5rem;
   padding: 1.5rem;
   border: 1px solid var(--border-subtle);
+  border-radius: 16px;
   background: linear-gradient(135deg, var(--glass-bg), transparent);
 }
 
@@ -855,8 +856,8 @@ html[data-theme="dark"] .btn-primary:hover {
 .noc-panel {
   padding: 1.15rem 1.35rem;
   background-color: var(--bg-surface);
-  border-left: 2.5px solid var(--accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
 }
 
 .noc-panel[hidden] {
@@ -887,23 +888,27 @@ html[data-theme="dark"] .btn-primary:hover {
 /* Proyek Pilihan (Kartu Liquid Glass) */
 .project-list {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .project-item {
-  padding: clamp(1.25rem, 3vw, 1.65rem);
-  background: linear-gradient(135deg, var(--glass-bg), transparent);
-  border: 1px solid var(--glass-outer-ring);
-  border-radius: 2px;
+  padding: clamp(1.35rem, 3.5vw, 2rem);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--bg-elevated) 76%, transparent), transparent),
+    var(--glass-fallback-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
   box-shadow: none;
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .project-item {
-    background-color: var(--glass-bg);
-    border-color: var(--glass-border);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    background:
+      linear-gradient(145deg, color-mix(in srgb, var(--bg-elevated) 76%, transparent), transparent),
+      var(--glass-bg);
+    border-color: var(--border-subtle);
+    backdrop-filter: blur(10px) saturate(125%);
+    -webkit-backdrop-filter: blur(10px) saturate(125%);
   }
 }
 
@@ -926,7 +931,7 @@ html[data-theme="dark"] .btn-primary:hover {
   margin: 0 0 0.4rem;
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2vw, 2rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
   color: var(--text-primary);
 }
@@ -1089,7 +1094,7 @@ html[data-theme="dark"] .btn-primary:hover {
     linear-gradient(135deg, var(--glass-bg), transparent),
     var(--bg-surface);
   border: 1px solid var(--glass-outer-ring);
-  border-radius: 2px;
+  border-radius: 18px;
   box-shadow: none;
 }
 

@@ -69,8 +69,8 @@ html.lenis body {
   }
   .project-item:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    box-shadow: var(--glass-highlight), 0 18px 40px rgba(15, 29, 46, 0.12);
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--border-subtle));
+    box-shadow: 0 18px 38px rgba(15, 29, 46, 0.10);
   }
   html[data-theme="dark"] .project-item:hover {
     box-shadow: var(--glass-highlight), 0 18px 40px rgba(0, 0, 0, 0.5);

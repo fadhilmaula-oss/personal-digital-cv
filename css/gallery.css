@@ -48,7 +48,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 2px;
+  border-radius: 10px;
   background: var(--glass-fallback-bg);
   cursor: zoom-in;
 }
