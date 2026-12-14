@@ -311,4 +311,46 @@
       root.classList.remove('cert-open');
     });
   }
+
+  /* ------------------------------------------------------------------------
+     8. Custom Cursor & Magnetic Controls
+     ------------------------------------------------------------------------ */
+  var cursor = document.querySelector('.custom-cursor');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (cursor && finePointer && !reduceMotion) {
+    window.addEventListener('mousemove', function (event) {
+      cursor.classList.add('is-visible');
+      cursor.style.left = event.clientX + 'px';
+      cursor.style.top = event.clientY + 'px';
+    }, { passive: true });
+
+    document.addEventListener('mouseover', function (event) {
+      if (event.target.closest('a, button, .gallery-thumb, .cert-thumb')) {
+        cursor.classList.add('is-active');
+      }
+    });
+
+    document.addEventListener('mouseout', function (event) {
+      if (event.target.closest('a, button, .gallery-thumb, .cert-thumb')) {
+        cursor.classList.remove('is-active');
+      }
+    });
+
+    document.querySelectorAll('.btn, .header-cta, .theme-toggle').forEach(function (control) {
+      control.addEventListener('mousemove', function (event) {
+        if (typeof control.animate !== 'function') return;
+        var rect = control.getBoundingClientRect();
+        if (!rect) return;
+        var x = (event.clientX - rect.left - rect.width / 2) * 0.12;
+        var y = (event.clientY - rect.top - rect.height / 2) * 0.12;
+        control.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+      });
+
+      control.addEventListener('mouseleave', function () {
+        control.style.transform = '';
+      });
+    });
+  }
 })();
