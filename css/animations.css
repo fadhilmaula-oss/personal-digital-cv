@@ -60,13 +60,20 @@ html.lenis body {
 
 /* --- Hover (hanya perangkat dengan mouse, dan jika gerak tidak dikurangi) - */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  /* Daftar proyek */
+  /* Kartu proyek */
   .project-item {
     transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out),
       border-color 0.3s ease;
   }
   .project-item:hover {
-    border-bottom-color: var(--accent);
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: var(--glass-highlight), 0 18px 40px rgba(15, 29, 46, 0.12);
+  }
+  html[data-theme="dark"] .project-item:hover {
+    box-shadow: var(--glass-highlight), 0 18px 40px rgba(0, 0, 0, 0.5);
   }
   .project-title {
     transition: color 0.25s ease;
