@@ -17,7 +17,7 @@
   }
 
   // Jika gerak dikurangi atau library gagal dimuat: tampilkan konten biasa
-  if (reduceMotion || !window.gsap || !window.ScrollTrigger) {
+  if (reduceMotion || window.innerWidth < 768 || !window.gsap || !window.ScrollTrigger) {
     showAll();
     return;
   }

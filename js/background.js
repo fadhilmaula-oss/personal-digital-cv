@@ -9,6 +9,10 @@
 (function () {
   'use strict';
 
+  // CSS wallpaper provides the moving background. Disabling canvas loops avoids
+  // duplicate background redraws and keeps scrolling stable.
+  return;
+
   var canvas = document.getElementById('network-bg');
   if (!canvas || !canvas.getContext) return;
 

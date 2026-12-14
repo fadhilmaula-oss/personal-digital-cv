@@ -29,8 +29,8 @@
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
   --glass-shadow: 0 10px 28px rgba(15, 29, 46, 0.06);
 
-  --font-display: 'Manrope', Arial, sans-serif;
-  --font-body: 'Manrope', Arial, sans-serif;
+  --font-display: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
 
   --radius-sm: 6px;
@@ -184,6 +184,33 @@ html[data-theme="dark"] .skip-link {
   pointer-events: none;
   overflow: hidden;
   background: var(--ambient-gradient);
+}
+
+.ambient-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(134, 198, 169, 0.055) 47%, transparent 58%),
+    repeating-linear-gradient(0deg, transparent 0 47px, var(--wave-stroke) 48px 49px);
+  transform: translate3d(-4%, 0, 0);
+  animation: wallpaperDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0 49.9%, var(--wave-stroke) 50%, transparent 50.1%);
+  background-size: 12.5vw 100%;
+  opacity: 0.42;
+  mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 88%, transparent 100%);
+}
+
+@keyframes wallpaperDrift {
+  from { transform: translate3d(-4%, -2%, 0) scale(1); }
+  to { transform: translate3d(4%, 2%, 0) scale(1.025); }
 }
 
 .ambient-waves-svg {
@@ -410,9 +437,9 @@ html[data-theme="dark"] .icon-moon {
   max-width: 8.5ch;
   font-family: var(--font-display);
   font-size: clamp(3.6rem, 7.7vw, 7.2rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 0.9;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.052em;
   text-wrap: balance;
   white-space: normal;
   color: var(--text-primary);
@@ -609,9 +636,9 @@ html[data-theme="dark"] .btn-primary:hover {
   margin: 0 0 2rem;
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 5vw, 5rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.05em;
   color: var(--text-primary);
 }
 
@@ -931,6 +958,10 @@ html[data-theme="dark"] .btn-primary:hover {
   background: transparent;
   border-left: 0;
   border-top: 1px solid var(--border-subtle);
+}
+
+.project-detail > .case-study {
+  align-self: start;
 }
 
 .case-study {
@@ -1276,6 +1307,9 @@ html[data-theme="dark"] .btn-primary:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .ambient-backdrop::before {
+    animation: none;
   }
 
   .wave-cluster-top,

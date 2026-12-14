@@ -23,6 +23,24 @@
   margin: 0;
 }
 
+.timeline-body > .gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+
+.project-detail > .gallery {
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  align-self: start;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.project-detail > .gallery .gallery-thumb {
+  aspect-ratio: 16 / 10;
+}
+
 .gallery-thumb {
   display: block;
   width: 100%;
@@ -60,6 +78,15 @@
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
+  }
+
+  .timeline-body > .gallery,
+  .timeline-body > .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-detail > .gallery {
+    max-width: none;
   }
 }
 
